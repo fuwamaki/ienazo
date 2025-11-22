@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'opening_story_page.dart';
 
 void main() {
   runApp(const MyApp());
@@ -35,9 +36,11 @@ class PuzzleListPage extends StatelessWidget {
           return ListTile(
             title: Text(puzzles[index]),
             onTap: () {
-              // 詳細画面への遷移は後で実装可能
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text('${puzzles[index]} が選択されました')),
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const OpeningStoryPage(),
+                ),
               );
             },
           );
